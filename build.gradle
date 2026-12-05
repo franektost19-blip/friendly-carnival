@@ -14,13 +14,17 @@ repositories {
     mavenCentral()
 }
 
+configurations {
+    bundle
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    // FFmpeg (szybki koder H.264) wbudowany w moda; natywne biblioteki tylko dla Windows 64-bit
+    // FFmpeg (szybki koder H.264); natywne biblioteki tylko dla Windows 64-bit
     def ffmpegLibs = [
         "org.bytedeco:javacv:1.5.11",
         "org.bytedeco:javacpp:1.5.11",
@@ -30,7 +34,16 @@ dependencies {
     ]
     ffmpegLibs.each { lib ->
         implementation(lib) { transitive = false }
-        include(lib) { transitive = false }
+        bundle(lib) { transitive = false }
+    }
+}
+
+// wkladamy biblioteki prosto do jara moda (zamiast jar-in-jar, ktore tu nie dziala)
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from({ configurations.bundle.collect { zipTree(it) } }) {
+        exclude "META-INF/MANIFEST.MF", "META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA"
+        exclude "module-info.class", "META-INF/versions/**"
     }
 }
 
