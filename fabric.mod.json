@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "reelcraft",
+  "version": "${version}",
+  "name": "Reelcraft",
+  "description": "Nagrywa Minecrafta prosto do MP4, bez OBS. X = start, Prawy Alt = stop, F8 = menu.",
+  "authors": ["you"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.reelcraft.ReelcraftClient"]
+  },
+  "mixins": ["reelcraft.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
